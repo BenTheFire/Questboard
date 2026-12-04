@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crimson-50: #fdf2f3;
+  --color-crimson-100: #fce4e6;
+  --color-crimson-200: #f9cdd2;
+  --color-crimson-400: #e25365;
+  --color-crimson-500: #c82d42;
+  --color-crimson-600: #a81e32;
+  --color-crimson-700: #8b1729;
+  --color-crimson-800: #741626;
+  --color-crimson-900: #631624;
+  --color-parchment-50: #faf6ee;
+  --color-parchment-100: #f2eadb;
+  --color-parchment-200: #e4d4b7;
+}
+
+/* Guarantee zero unintended horizontal scroll on phone-first viewports */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Printable Classic Sheet baseline (@media print) */
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

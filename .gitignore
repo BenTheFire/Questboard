@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Django local runtime files
+*.sqlite3
+backend/media/
+backend/staticfiles/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/playwright-report/
+frontend/test-results/
+*.tsbuildinfo
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
