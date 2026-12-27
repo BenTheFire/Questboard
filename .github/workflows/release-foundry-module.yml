@@ -1,0 +1,84 @@
+name: Release Foundry Bridge Module
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release-module:
+    name: Build & Publish bloodstone-bridge Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js for syntax verification
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify Foundry module JS syntax
+        run: |
+          for file in foundry-module/bloodstone-bridge/scripts/*.mjs; do
+            node --check "$file"
+          done
+
+      - name: Stamp module.json and package bloodstone-bridge.zip
+        env:
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          VERSION="${TAG#v}"
+          mkdir -p dist/bloodstone-bridge
+          cp -r foundry-module/bloodstone-bridge/* dist/bloodstone-bridge/
+
+          jq \
+            --arg ver "$VERSION" \
+            --arg url "https://github.com/$REPO" \
+            --arg manifest "https://github.com/$REPO/releases/latest/download/module.json" \
+            --arg download "https://github.com/$REPO/releases/download/$TAG/bloodstone-bridge.zip" \
+            --arg readme "https://github.com/$REPO/blob/$TAG/foundry-module/bloodstone-bridge/README.md" \
+            --arg changelog "https://github.com/$REPO/releases" \
+            --arg bugs "https://github.com/$REPO/issues" \
+            '.version = $ver
+              | .url = $url
+              | .manifest = $manifest
+              | .download = $download
+              | .readme = $readme
+              | .changelog = $changelog
+              | .bugs = $bugs' \
+            foundry-module/bloodstone-bridge/module.json > dist/module.json
+
+          cp dist/module.json dist/bloodstone-bridge/module.json
+
+          (cd dist/bloodstone-bridge && zip -r ../bloodstone-bridge.zip .)
+
+          echo "=== Stamped module.json ==="
+          cat dist/module.json
+          echo "=== Archive contents ==="
+          unzip -l dist/bloodstone-bridge.zip
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            ## Foundry VTT v14 Installation (Recommended)
+
+            In Foundry VTT Setup, go to **Add-on Modules → Install Module** and paste this **Manifest URL**:
+
+            ```text
+            https://github.com/${{ github.repository }}/releases/latest/download/module.json
+            ```
+
+            Foundry will automatically download `bloodstone-bridge.zip` and support one-click updates from future releases.
+
+            - **Module Version:** `${{ github.ref_name }}`
+            - **Verified Foundry Version:** `14.366`
+          files: |
+            dist/module.json
+            dist/bloodstone-bridge.zip
