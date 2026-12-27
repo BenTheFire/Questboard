@@ -1,0 +1,18 @@
+{
+  "id": "bloodstone-bridge",
+  "title": "Bloodstone Companion Bridge",
+  "description": "Two-way live bridge connecting Foundry VTT v14 Worlds to Bloodstone Questboard for mobile/desktop character sheets, chat, rolls, and macros.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.366"
+  },
+  "authors": [
+    {
+      "name": "Bloodstone Questboard"
+    }
+  ],
+  "esmodules": [
+    "scripts/bridge.mjs"
+  ]
+}
