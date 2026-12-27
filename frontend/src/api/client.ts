@@ -16,9 +16,15 @@ const csrfMiddleware: Middleware = {
   },
 };
 
+const resolvedBaseUrl =
+  typeof window !== "undefined" && window.location.origin && window.location.origin !== "null"
+    ? window.location.origin
+    : "";
+
 export const apiClient = createClient<paths>({
-  baseUrl: "",
+  baseUrl: resolvedBaseUrl,
   credentials: "include",
+  fetch: (input) => globalThis.fetch(input),
 });
 
 apiClient.use(csrfMiddleware);

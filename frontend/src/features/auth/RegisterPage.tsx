@@ -1,15 +1,24 @@
 import { Shield } from "lucide-react";
 import { type FormEvent, useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { AllauthApiError } from "@/api/allauth";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { useCurrentUser, useSignupMutation } from "@/features/auth/useAuth";
 
+function getSafeNextPath(raw: string | null): string {
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) {
+    return "/";
+  }
+  return raw;
+}
+
 export function RegisterPage() {
   const { data: user, isLoading } = useCurrentUser();
   const signupMutation = useSignupMutation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const nextPath = getSafeNextPath(searchParams.get("next"));
 
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -17,7 +26,7 @@ export function RegisterPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   if (!isLoading && user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={nextPath} replace />;
   }
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -25,7 +34,7 @@ export function RegisterPage() {
     setErrorMessage(null);
     try {
       await signupMutation.mutateAsync({ username, email, password });
-      navigate("/", { replace: true });
+      navigate(nextPath, { replace: true });
     } catch (err) {
       if (err instanceof AllauthApiError) {
         setErrorMessage(err.errors.map((item) => item.message).join(" "));
@@ -117,7 +126,10 @@ export function RegisterPage() {
 
           <p className="mt-4 text-center text-sm text-stone-400">
             Already have an account?{" "}
-            <Link to="/login" className="font-medium text-crimson-400 hover:text-crimson-300">
+            <Link
+              to={nextPath !== "/" ? `/login?next=${encodeURIComponent(nextPath)}` : "/login"}
+              className="font-medium text-crimson-400 hover:text-crimson-300"
+            >
               Sign in
             </Link>
           </p>

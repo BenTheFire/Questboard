@@ -1,13 +1,10 @@
-import { Compass, LogOut, Menu, Shield, User as UserIcon, X } from "lucide-react";
+import { LogOut, Menu, Shield, User as UserIcon, X } from "lucide-react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { useCurrentUser, useLogoutMutation } from "@/features/auth/useAuth";
 import { useUiStore } from "@/stores/uiStore";
 
-const NAV_ITEMS = [
-  { to: "/", label: "System Hub", end: true },
-  { to: "/g/bloodstone", label: "Group Shell (/g/bloodstone)", end: false },
-];
+const NAV_ITEMS = [{ to: "/", label: "Worlds", end: true }];
 
 export function AppShell() {
   const { data: user } = useCurrentUser();
@@ -25,12 +22,12 @@ export function AppShell() {
     <div className="flex min-h-dvh flex-col bg-stone-950 text-stone-100 print:bg-white print:text-black">
       <header className="no-print sticky top-0 z-30 border-b border-stone-800/90 bg-stone-950/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <Link
               to="/"
               className="flex items-center gap-2.5 text-base font-bold tracking-tight text-stone-100"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-crimson-700 text-white shadow-inner shadow-crimson-400/30">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-crimson-700 text-white shadow-inner shadow-crimson-400/30">
                 <Shield className="h-5 w-5" />
               </span>
               <span className="truncate">Bloodstone Questboard</span>
@@ -57,11 +54,6 @@ export function AppShell() {
           </div>
 
           <div className="hidden items-center gap-3 md:flex">
-            <div className="flex items-center gap-2 rounded-lg border border-stone-800 bg-stone-900 px-3 py-1.5 text-xs text-stone-400">
-              <Compass className="h-3.5 w-3.5 text-crimson-400" />
-              <span>Group Switcher (Milestone 1)</span>
-            </div>
-
             {user && (
               <div className="flex items-center gap-2">
                 <span className="flex items-center gap-1.5 rounded-lg border border-stone-800 bg-stone-900 px-3 py-1.5 text-sm text-stone-200">
@@ -86,7 +78,7 @@ export function AppShell() {
             onClick={toggleMobileNav}
             aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileNavOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-stone-800 bg-stone-900 text-stone-200 md:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-stone-800 bg-stone-900 text-stone-200 md:hidden"
           >
             {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -139,17 +131,7 @@ export function AppShell() {
 
       <footer className="no-print border-t border-stone-900 bg-stone-950/90 px-4 py-4 text-center text-xs text-stone-500">
         <p className="mx-auto max-w-4xl leading-relaxed">
-          This work includes material taken from the System Reference Document 5.1 (&ldquo;SRD
-          5.1&rdquo;) by Wizards of the Coast LLC, licensed under{" "}
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/legalcode"
-            target="_blank"
-            rel="noreferrer"
-            className="text-stone-400 underline hover:text-stone-200"
-          >
-            CC-BY-4.0
-          </a>
-          .
+          Bloodstone Questboard — Foundry VTT v14 Companion &amp; Session Scheduler.
         </p>
       </footer>
     </div>

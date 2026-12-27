@@ -1,238 +1,275 @@
-import { useQuery } from "@tanstack/react-query";
-import { Activity, Database, Printer, Radio, Send, ShieldCheck } from "lucide-react";
-import { type FormEvent, useEffect, useRef, useState } from "react";
-import { apiClient } from "@/api/client";
+import {
+  ArrowRight,
+  Check,
+  Copy,
+  Globe,
+  Plus,
+  Shield,
+  Users,
+  Wifi,
+  WifiOff,
+} from "lucide-react";
+import { type FormEvent, useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/Card";
 import { useCurrentUser } from "@/features/auth/useAuth";
-import { buildWebSocketUrl } from "@/lib/utils";
-
-type WsStatus = "connecting" | "connected" | "disconnected" | "error";
-
-interface PongEntry {
-  at: string;
-  user_id: string;
-  payload: string;
-}
+import { type WorldCreated, useCreateWorld, useMyWorlds } from "@/features/worlds/useWorlds";
 
 export function DashboardPage() {
   const { data: user } = useCurrentUser();
-  const healthQuery = useQuery({
-    queryKey: ["system", "health"],
-    queryFn: async () => {
-      const { data, response } = await apiClient.GET("/api/v1/health");
-      if (!data) {
-        throw new Error(`Health check returned ${response.status}`);
-      }
-      return data;
-    },
-    refetchInterval: 30_000,
-  });
+  const worldsQuery = useMyWorlds();
+  const createWorldMutation = useCreateWorld();
 
-  const wsRef = useRef<WebSocket | null>(null);
-  const [wsStatus, setWsStatus] = useState<WsStatus>("connecting");
-  const [pingInput, setPingInput] = useState("Hello from Bloodstone!");
-  const [pongLog, setPongLog] = useState<PongEntry[]>([]);
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [foundryUrl, setFoundryUrl] = useState("");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [newlyCreated, setNewlyCreated] = useState<WorldCreated | null>(null);
+  const [copiedToken, setCopiedToken] = useState(false);
 
-  useEffect(() => {
-    const socket = new WebSocket(buildWebSocketUrl("/ws/system/ping/"));
-    wsRef.current = socket;
-
-    socket.onopen = () => setWsStatus("connected");
-    socket.onclose = () => setWsStatus("disconnected");
-    socket.onerror = () => setWsStatus("error");
-    socket.onmessage = (event) => {
-      try {
-        const parsed = JSON.parse(event.data as string) as {
-          type?: string;
-          user_id?: string;
-          payload?: string;
-        };
-        if (parsed.type === "pong") {
-          setPongLog((prev) => [
-            {
-              at: new Date().toLocaleTimeString(),
-              user_id: parsed.user_id ?? "",
-              payload: parsed.payload ?? "",
-            },
-            ...prev.slice(0, 7),
-          ]);
-        }
-      } catch {
-        // Ignore malformed non-JSON test frames
-      }
-    };
-
-    return () => {
-      socket.close();
-      wsRef.current = null;
-    };
-  }, []);
-
-  const handleSendPing = (e: FormEvent<HTMLFormElement>) => {
+  const handleCreateWorld = async (e: FormEvent) => {
     e.preventDefault();
-    if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
-      return;
+    setErrorMsg(null);
+    if (!title.trim()) return;
+    try {
+      const created = await createWorldMutation.mutateAsync({
+        title: title.trim(),
+        description: description.trim(),
+        foundry_base_url: foundryUrl.trim(),
+      });
+      setNewlyCreated(created);
+      setTitle("");
+      setDescription("");
+      setFoundryUrl("");
+      setShowCreateForm(false);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Failed to register Foundry World");
     }
-    wsRef.current.send(JSON.stringify({ type: "ping", payload: pingInput.trim() || "ping" }));
+  };
+
+  const handleCopyToken = async (token: string) => {
+    try {
+      await navigator.clipboard.writeText(token);
+      setCopiedToken(true);
+      window.setTimeout(() => setCopiedToken(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
   };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-stone-100 print:text-black">
-            Phase 0 System Hub
-          </h1>
-          <p className="mt-1 text-sm text-stone-400 print:text-stone-700">
-            End-to-end verification of Django Ninja, PostgreSQL 17, Valkey 8, Allauth Headless, and
-            Django Channels WebSockets.
+          <h1 className="text-2xl font-bold tracking-tight text-stone-100">Foundry Worlds Hub</h1>
+          <p className="mt-1 text-sm text-stone-400">
+            Access your Foundry VTT v14 characters, live rolls &amp; chat, and session schedule on
+            phone or desktop.
           </p>
         </div>
 
-        <Button variant="secondary" size="sm" className="no-print" onClick={() => window.print()}>
-          <Printer className="h-4 w-4" />
-          Test Print Baseline
+        <Button size="sm" onClick={() => setShowCreateForm((v) => !v)}>
+          <Plus className="h-4 w-4" />
+          Connect Foundry World
         </Button>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-crimson-400" />
-              Authenticated Session (/api/v1/me)
-            </CardTitle>
-          </CardHeader>
-          {user && (
-            <dl className="space-y-2.5 text-sm">
-              <div className="flex flex-wrap justify-between gap-2 border-b border-stone-800/80 pb-2">
-                <dt className="text-stone-400">Username</dt>
-                <dd className="font-medium text-stone-100 print:text-black">{user.username}</dd>
-              </div>
-              <div className="flex flex-wrap justify-between gap-2 border-b border-stone-800/80 pb-2">
-                <dt className="text-stone-400">Email</dt>
-                <dd className="font-medium text-stone-100 print:text-black">{user.email}</dd>
-              </div>
-              <div className="flex flex-wrap justify-between gap-2 border-b border-stone-800/80 pb-2">
-                <dt className="text-stone-400">User UUID</dt>
-                <dd className="font-mono text-xs text-stone-300 print:text-black">{user.id}</dd>
-              </div>
-              <div className="flex flex-wrap justify-between gap-2 border-b border-stone-800/80 pb-2">
-                <dt className="text-stone-400">Platform Role</dt>
-                <dd className="rounded bg-stone-800 px-2 py-0.5 text-xs font-medium text-crimson-300">
-                  {user.platform_role}
-                </dd>
-              </div>
-              <div className="flex flex-wrap justify-between gap-2">
-                <dt className="text-stone-400">Linked Socials</dt>
-                <dd className="text-stone-300">
-                  {user.connected_providers.length > 0
-                    ? user.connected_providers.join(", ")
-                    : "None linked (Discord ready)"}
-                </dd>
-              </div>
-            </dl>
-          )}
-        </Card>
+      {errorMsg && (
+        <div className="rounded-lg border border-red-800/70 bg-red-950/60 px-4 py-2.5 text-xs text-red-200">
+          {errorMsg}
+        </div>
+      )}
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Database className="h-5 w-5 text-crimson-400" />
-              Backend Readiness (/api/v1/health)
-            </CardTitle>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="no-print"
-              onClick={() => healthQuery.refetch()}
-            >
-              Refresh
+      {/* One-time Bridge Token Banner right after creating a World */}
+      {newlyCreated && (
+        <Card className="border-emerald-700/70 bg-emerald-950/20 p-5" data-testid="new-world-token-banner">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-1">
+              <h2 className="text-base font-bold text-emerald-200">
+                World Registered: {newlyCreated.title}
+              </h2>
+              <p className="text-xs text-stone-300">
+                Copy this Bridge Token now — it will not be shown again (you can rotate it later in{" "}
+                <strong>Bridge &amp; Invites</strong>).
+              </p>
+            </div>
+            <Button asChild size="sm">
+              <Link to={`/w/${newlyCreated.slug}`}>
+                Open World
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </Button>
-          </CardHeader>
+          </div>
 
-          {healthQuery.isLoading ? (
-            <p className="text-sm text-stone-400">Checking PostgreSQL and Valkey...</p>
-          ) : healthQuery.isError ? (
-            <p className="text-sm text-red-400">Failed to reach /api/v1/health.</p>
-          ) : (
-            <dl className="space-y-2.5 text-sm">
-              <div className="flex items-center justify-between border-b border-stone-800/80 pb-2">
-                <dt className="text-stone-400">Overall Status</dt>
-                <dd className="inline-flex items-center gap-1.5 font-medium text-emerald-400">
-                  <Activity className="h-4 w-4" />
-                  {healthQuery.data?.status}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between border-b border-stone-800/80 pb-2">
-                <dt className="text-stone-400">PostgreSQL 17</dt>
-                <dd className="font-mono text-xs text-emerald-400">{healthQuery.data?.database}</dd>
-              </div>
-              <div className="flex items-center justify-between">
-                <dt className="text-stone-400">Valkey 8 Cache</dt>
-                <dd className="font-mono text-xs text-emerald-400">{healthQuery.data?.cache}</dd>
-              </div>
-            </dl>
-          )}
+          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-stone-700 bg-stone-950 px-3 py-2">
+            <code className="min-w-0 flex-1 break-all font-mono text-xs text-emerald-300">
+              {newlyCreated.bridge_token}
+            </code>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => void handleCopyToken(newlyCreated.bridge_token)}
+            >
+              {copiedToken ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copiedToken ? "Copied" : "Copy Token"}
+            </Button>
+          </div>
+          <p className="mt-2 font-mono text-[11px] text-stone-400">
+            World Slug: <strong className="text-stone-200">{newlyCreated.slug}</strong>
+          </p>
         </Card>
-      </div>
+      )}
 
+      {/* Create / Register World Form */}
+      {showCreateForm && (
+        <Card className="border-crimson-800/60 p-5">
+          <form onSubmit={handleCreateWorld} className="space-y-4">
+            <h2 className="text-base font-bold text-stone-100">Register a Foundry VTT World</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="text-xs font-medium text-stone-300">
+                World Title
+                <input
+                  required
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g. Curse of Bloodstone"
+                  className="mt-1 h-10 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 text-sm text-stone-100 placeholder:text-stone-500 focus:border-crimson-500 focus:outline-none"
+                />
+              </label>
+              <label className="text-xs font-medium text-stone-300">
+                Foundry VM Base URL (for Portrait &amp; Icon Proxy)
+                <input
+                  value={foundryUrl}
+                  onChange={(e) => setFoundryUrl(e.target.value)}
+                  placeholder="e.g. http://10.0.0.50:30000"
+                  className="mt-1 h-10 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 font-mono text-sm text-stone-100 placeholder:text-stone-500 focus:border-crimson-500 focus:outline-none"
+                />
+              </label>
+            </div>
+            <label className="block text-xs font-medium text-stone-300">
+              Description (optional)
+              <input
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Friday night D&D 5e campaign"
+                className="mt-1 h-10 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 text-sm text-stone-100 placeholder:text-stone-500 focus:border-crimson-500 focus:outline-none"
+              />
+            </label>
+            <div className="flex justify-end gap-2">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowCreateForm(false)}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" size="sm" disabled={createWorldMutation.isPending}>
+                {createWorldMutation.isPending ? "Creating..." : "Create World & Generate Token"}
+              </Button>
+            </div>
+          </form>
+        </Card>
+      )}
+
+      {/* World List */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Radio className="h-5 w-5 text-crimson-400" />
-            Live Channels WebSocket (/ws/system/ping/)
+            <Globe className="h-5 w-5 text-crimson-400" />
+            Your Foundry Worlds
           </CardTitle>
-          <span
-            data-testid="ws-status"
-            className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-              wsStatus === "connected"
-                ? "bg-emerald-950 text-emerald-300 ring-1 ring-emerald-700/50"
-                : wsStatus === "connecting"
-                  ? "bg-amber-950 text-amber-300 ring-1 ring-amber-700/50"
-                  : "bg-red-950 text-red-300 ring-1 ring-red-700/50"
-            }`}
-          >
-            {wsStatus}
+          <span className="text-xs text-stone-400">
+            {worldsQuery.data ? `${worldsQuery.data.length} linked` : ""}
           </span>
         </CardHeader>
 
-        <form onSubmit={handleSendPing} className="no-print flex flex-col gap-3 sm:flex-row">
-          <input
-            type="text"
-            value={pingInput}
-            onChange={(e) => setPingInput(e.target.value)}
-            placeholder="Type a message to round-trip through Valkey..."
-            className="h-11 flex-1 rounded-lg border border-stone-700 bg-stone-950 px-3.5 text-sm text-stone-100 placeholder:text-stone-500 focus:border-crimson-500 focus:outline-none"
-          />
-          <Button type="submit" disabled={wsStatus !== "connected"}>
-            <Send className="h-4 w-4" />
-            Send Ping
-          </Button>
-        </form>
-
-        <div className="mt-4 space-y-2">
-          {pongLog.length === 0 ? (
-            <p className="text-xs text-stone-500">
-              Send a ping to verify Django session cookie authentication and Valkey channel-layer
-              round-trip delivery.
-            </p>
-          ) : (
-            pongLog.map((entry, idx) => (
-              <div
-                key={`${entry.at}-${idx}`}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-stone-800 bg-stone-950/80 px-3 py-2 text-xs"
+        {worldsQuery.isLoading ? (
+          <p className="text-sm text-stone-400">Loading your Foundry worlds...</p>
+        ) : worldsQuery.isError ? (
+          <p className="text-sm text-red-400">Unable to load your Foundry worlds right now.</p>
+        ) : !worldsQuery.data || worldsQuery.data.length === 0 ? (
+          <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-dashed border-stone-800 bg-stone-950/60 p-5 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-sm font-medium text-stone-200">No Foundry Worlds linked yet.</p>
+              <p className="mt-1 text-xs text-stone-400">
+                DMs can connect a Foundry VTT v14 World here, or players can open a World invite
+                link from their DM.
+              </p>
+            </div>
+            <Button size="sm" onClick={() => setShowCreateForm(true)}>
+              <Plus className="h-4 w-4" />
+              Connect World
+            </Button>
+          </div>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {worldsQuery.data.map((world) => (
+              <Link
+                key={world.id}
+                to={`/w/${world.slug}`}
+                data-testid={`world-card-${world.slug}`}
+                className="group flex flex-col justify-between rounded-xl border border-stone-800 bg-stone-950/80 p-4 transition-colors hover:border-crimson-700/60 hover:bg-stone-900/90"
               >
-                <span className="font-medium text-stone-200">{entry.payload}</span>
-                <span className="font-mono text-stone-500">
-                  pong @ {entry.at} · {entry.user_id.slice(0, 8)}
-                </span>
-              </div>
-            ))
-          )}
-        </div>
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <h2 className="truncate text-base font-semibold text-stone-100 group-hover:text-crimson-200">
+                      {world.title}
+                    </h2>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-stone-500 transition-transform group-hover:translate-x-0.5 group-hover:text-crimson-400" />
+                  </div>
+                  <p className="mt-0.5 truncate font-mono text-xs text-stone-500">
+                    /w/{world.slug}
+                  </p>
+                  {world.description && (
+                    <p className="mt-2 line-clamp-2 text-xs text-stone-400">{world.description}</p>
+                  )}
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-800/80 pt-3 text-xs">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {world.is_online ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-950 px-2 py-0.5 font-semibold text-emerald-300 ring-1 ring-emerald-700/60">
+                        <Wifi className="h-3 w-3" />
+                        Online
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-stone-800 px-2 py-0.5 font-medium text-stone-400">
+                        <WifiOff className="h-3 w-3" />
+                        Cached
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1 rounded-full bg-crimson-950 px-2 py-0.5 font-medium uppercase text-crimson-300 ring-1 ring-crimson-800/60">
+                      {world.my_role === "dm" && <Shield className="h-2.5 w-2.5" />}
+                      {world.my_role}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-stone-400">
+                    <Users className="h-3.5 w-3.5" />
+                    {world.member_count} · {world.actor_count} PCs
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </Card>
+
+      {user && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-900 bg-stone-950/60 px-4 py-3 text-xs text-stone-400">
+          <span>
+            Signed in as <strong className="text-stone-200">{user.username}</strong> ({user.email})
+          </span>
+          <span className="font-mono text-stone-500">
+            Providers:{" "}
+            {user.connected_providers.length > 0
+              ? user.connected_providers.join(", ")
+              : "Password (Discord OAuth ready)"}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

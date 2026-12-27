@@ -1,12 +1,14 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
 import { LoginPage } from "@/features/auth/LoginPage";
 import { RegisterPage } from "@/features/auth/RegisterPage";
 import { useCurrentUser } from "@/features/auth/useAuth";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
-import { GroupPlaceholderPage } from "@/features/groups/GroupPlaceholderPage";
+import { FoundryActorSheetPage } from "@/features/worlds/FoundryActorSheetPage";
+import { WorldInviteRedeemPage } from "@/features/worlds/WorldInviteRedeemPage";
+import { WorldWorkspacePage } from "@/features/worlds/WorldWorkspacePage";
 
 const defaultQueryClient = new QueryClient({
   defaultOptions: {
@@ -19,17 +21,23 @@ const defaultQueryClient = new QueryClient({
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { data: user, isLoading } = useCurrentUser();
+  const location = useLocation();
 
   if (isLoading) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-stone-950 text-sm text-stone-400">
-        Loading Bloodstone Questboard...
+        Loading Bloodstone Companion...
       </div>
     );
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    const requestedPath = `${location.pathname}${location.search}`;
+    const loginTarget =
+      requestedPath && requestedPath !== "/"
+        ? `/login?next=${encodeURIComponent(requestedPath)}`
+        : "/login";
+    return <Navigate to={loginTarget} replace />;
   }
 
   return <>{children}</>;
@@ -48,7 +56,9 @@ export function AppRoutes() {
         }
       >
         <Route path="/" element={<DashboardPage />} />
-        <Route path="/g/:groupSlug/*" element={<GroupPlaceholderPage />} />
+        <Route path="/w/:worldSlug" element={<WorldWorkspacePage />} />
+        <Route path="/w/:worldSlug/actors/:foundryActorId" element={<FoundryActorSheetPage />} />
+        <Route path="/invite/:token" element={<WorldInviteRedeemPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

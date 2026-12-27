@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/v1/calendar/feed/{token}.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Calendar Feed Ics */
+        get: operations["export_calendar_feed_ics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -44,16 +61,851 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/world-invites/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview World Invite */
+        get: operations["preview_world_invite"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/world-invites/{token}/redeem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Redeem World Invite */
+        post: operations["redeem_world_invite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List My Worlds */
+        get: operations["list_my_worlds"];
+        put?: never;
+        /** Create World */
+        post: operations["create_world"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get World Detail */
+        get: operations["get_world_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update World */
+        patch: operations["update_world"];
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/actors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List World Actors */
+        get: operations["list_world_actors"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/actors/{foundry_actor_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get World Actor */
+        get: operations["get_world_actor"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/actors/{foundry_actor_id}/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Execute World Actor Action */
+        post: operations["execute_world_actor_action"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Proxy Foundry Asset
+         * @description Proxy and cache a Foundry portrait or item icon safely for World members.
+         */
+        get: operations["proxy_foundry_asset"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/bridge-token/rotate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rotate World Bridge Token */
+        post: operations["rotate_world_bridge_token"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/calendar.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export World Calendar Ics */
+        get: operations["export_world_calendar_ics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List World Chat */
+        get: operations["list_world_chat"];
+        put?: never;
+        /** Send World Chat */
+        post: operations["send_world_chat"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/foundry-users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Foundry Users */
+        get: operations["list_foundry_users"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List World Invites */
+        get: operations["list_world_invites"];
+        put?: never;
+        /** Create World Invite */
+        post: operations["create_world_invite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/invites/{invite_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke World Invite */
+        delete: operations["revoke_world_invite"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/macros": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List World Macros */
+        get: operations["list_world_macros"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/macros/{foundry_macro_id}/execute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Execute World Macro */
+        post: operations["execute_world_macro"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List World Members */
+        get: operations["list_world_members"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/members/{member_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove World Member */
+        delete: operations["remove_world_member"];
+        options?: never;
+        head?: never;
+        /** Update World Member */
+        patch: operations["update_world_member"];
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get World Schedule */
+        get: operations["get_world_schedule"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/schedule/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set World Availability */
+        put: operations["set_world_availability"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/schedule/feed-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get World Calendar Feed Token */
+        get: operations["get_world_calendar_feed_token"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/schedule/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create World Session */
+        post: operations["create_world_session"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/schedule/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete World Session */
+        delete: operations["delete_world_session"];
+        options?: never;
+        head?: never;
+        /** Update World Session */
+        patch: operations["update_world_session"];
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/sessions/{session_id}.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Single Session Ics */
+        get: operations["export_single_session_ics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/worlds/{world_slug}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bridge Http Full Sync
+         * @description HTTP fallback for full snapshot push authenticated by `X-Bloodstone-Bridge-Token`.
+         */
+        post: operations["bridge_http_full_sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * ActorActionIn
+         * @description Two-way live command targeting a Foundry Actor (routed over the Bridge WebSocket).
+         */
+        ActorActionIn: {
+            /** Action Type */
+            action_type: string;
+            /**
+             * Advantage
+             * @default false
+             */
+            advantage: boolean;
+            /** Attuned */
+            attuned?: boolean | null;
+            /** Currency */
+            currency?: {
+                [key: string]: number;
+            } | null;
+            /** Death Failure */
+            death_failure?: number | null;
+            /** Death Success */
+            death_success?: number | null;
+            /**
+             * Disadvantage
+             * @default false
+             */
+            disadvantage: boolean;
+            /** Equipped */
+            equipped?: boolean | null;
+            /** Exhaustion */
+            exhaustion?: number | null;
+            /** Hp Temp */
+            hp_temp?: number | null;
+            /** Hp Value */
+            hp_value?: number | null;
+            /** Inspiration */
+            inspiration?: boolean | null;
+            /** Item Id */
+            item_id?: string | null;
+            /** Key */
+            key?: string | null;
+            /** Prepared */
+            prepared?: boolean | null;
+            /** Quantity */
+            quantity?: number | null;
+            /** Rest */
+            rest?: string | null;
+            /** Roll Type */
+            roll_type?: string | null;
+            spell_slot?: components["schemas"]["SpellSlotUpdateIn"] | null;
+            /** Toggle Status */
+            toggle_status?: string | null;
+            /** Uses Spent */
+            uses_spent?: number | null;
+            /** Uses Value */
+            uses_value?: number | null;
+        };
+        /** ActorActionOut */
+        ActorActionOut: {
+            /** Command Type */
+            command_type: string;
+            /** Data */
+            data?: {
+                [key: string]: unknown;
+            };
+            /** Error */
+            error?: string | null;
+            /** Ok */
+            ok: boolean;
+        };
+        /** AvailabilitySetIn */
+        AvailabilitySetIn: {
+            /** Available */
+            available: boolean;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /** AvailabilitySetOut */
+        AvailabilitySetOut: {
+            /** Available */
+            available: boolean;
+            /** Date */
+            date: string;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /** AvailableMemberOut */
+        AvailableMemberOut: {
+            /** Color */
+            color: string;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** User Id */
+            user_id: string;
+            /** Username */
+            username: string;
+        };
+        /** BridgeFullSyncIn */
+        BridgeFullSyncIn: {
+            /** Actors */
+            actors?: {
+                [key: string]: unknown;
+            }[];
+            /** Chat Messages */
+            chat_messages?: {
+                [key: string]: unknown;
+            }[];
+            /** Macros */
+            macros?: {
+                [key: string]: unknown;
+            }[];
+            /** Users */
+            users?: {
+                [key: string]: unknown;
+            }[];
+            /** World */
+            world?: {
+                [key: string]: unknown;
+            };
+        };
+        /** BridgeFullSyncOut */
+        BridgeFullSyncOut: {
+            /** Actors */
+            actors: number;
+            /** Chat Messages */
+            chat_messages: number;
+            /** Macros */
+            macros: number;
+            /** Users */
+            users: number;
+        };
+        /** BridgeTokenRotatedOut */
+        BridgeTokenRotatedOut: {
+            /** Bridge Token */
+            bridge_token: string;
+            /** Bridge Token Prefix */
+            bridge_token_prefix: string;
+        };
+        /** CalendarFeedTokenOut */
+        CalendarFeedTokenOut: {
+            /** Feed Path */
+            feed_path: string;
+            /** Token */
+            token: string;
+        };
+        /** FoundryActorDetailOut */
+        FoundryActorDetailOut: {
+            /** Ac */
+            ac?: number | null;
+            /** Actor Type */
+            actor_type: string;
+            /** Can Edit */
+            can_edit: boolean;
+            /** Class Summary */
+            class_summary: string;
+            /** Foundry Actor Id */
+            foundry_actor_id: string;
+            /** Foundry Uuid */
+            foundry_uuid: string;
+            /** Hp Max */
+            hp_max?: number | null;
+            /** Hp Temp */
+            hp_temp?: number | null;
+            /** Hp Value */
+            hp_value?: number | null;
+            /** Img Path */
+            img_path: string;
+            /** Level */
+            level?: number | null;
+            /** Name */
+            name: string;
+            /** Normalized Data */
+            normalized_data?: {
+                [key: string]: unknown;
+            };
+            /** Ownership */
+            ownership?: {
+                [key: string]: unknown;
+            };
+            /** Raw Summary */
+            raw_summary?: {
+                [key: string]: unknown;
+            };
+            /** Synced At */
+            synced_at: string;
+        };
+        /** FoundryActorSummaryOut */
+        FoundryActorSummaryOut: {
+            /** Ac */
+            ac?: number | null;
+            /** Actor Type */
+            actor_type: string;
+            /** Can Edit */
+            can_edit: boolean;
+            /** Class Summary */
+            class_summary: string;
+            /** Foundry Actor Id */
+            foundry_actor_id: string;
+            /** Foundry Uuid */
+            foundry_uuid: string;
+            /** Hp Max */
+            hp_max?: number | null;
+            /** Hp Temp */
+            hp_temp?: number | null;
+            /** Hp Value */
+            hp_value?: number | null;
+            /** Img Path */
+            img_path: string;
+            /** Level */
+            level?: number | null;
+            /** Name */
+            name: string;
+            /** Synced At */
+            synced_at: string;
+        };
+        /** FoundryChatMessageOut */
+        FoundryChatMessageOut: {
+            /** Author Foundry User Id */
+            author_foundry_user_id: string;
+            /** Content Html */
+            content_html: string;
+            /** Flavor */
+            flavor: string;
+            /** Foundry Message Id */
+            foundry_message_id: string;
+            /** Is Blind */
+            is_blind: boolean;
+            /** Rolls Summary */
+            rolls_summary?: {
+                [key: string]: unknown;
+            }[];
+            /** Speaker Actor Id */
+            speaker_actor_id: string;
+            /** Speaker Alias */
+            speaker_alias: string;
+            /** Timestamp */
+            timestamp: string;
+            /** Whisper User Ids */
+            whisper_user_ids?: string[];
+        };
+        /** FoundryMacroOut */
+        FoundryMacroOut: {
+            /** Foundry Macro Id */
+            foundry_macro_id: string;
+            /** Img Path */
+            img_path: string;
+            /** Macro Type */
+            macro_type: string;
+            /** Name */
+            name: string;
+            /** Synced At */
+            synced_at: string;
+        };
+        /** FoundryUserSnapshotOut */
+        FoundryUserSnapshotOut: {
+            /** Color */
+            color: string;
+            /** Default Actor Id */
+            default_actor_id: string;
+            /** Foundry Role */
+            foundry_role: number;
+            /** Foundry User Id */
+            foundry_user_id: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Name */
+            name: string;
+        };
         /** HealthOut */
         HealthOut: {
             /** Cache */
             cache: string;
             /** Database */
             database: string;
+            /** Status */
+            status: string;
+        };
+        /** MacroExecuteIn */
+        MacroExecuteIn: {
+            /** Actor Id */
+            actor_id?: string | null;
+        };
+        /** MacroExecuteOut */
+        MacroExecuteOut: {
+            /** Data */
+            data?: {
+                [key: string]: unknown;
+            };
+            /** Executed Macro Id */
+            executed_macro_id: string;
+            /** Name */
+            name: string;
+            /** Ok */
+            ok: boolean;
+        };
+        /** ScheduleDayOut */
+        ScheduleDayOut: {
+            /**
+             * All Players Free
+             * @default false
+             */
+            all_players_free: boolean;
+            /** Date */
+            date: string;
+            /** Dm Available */
+            dm_available?: components["schemas"]["AvailableMemberOut"][];
+            /** Free Player Count */
+            free_player_count?: number | null;
+            /** My Available */
+            my_available: boolean;
+            /**
+             * My Note
+             * @default
+             */
+            my_note: string;
+            /** Player Free Bars */
+            player_free_bars?: components["schemas"]["AvailableMemberOut"][];
+        };
+        /** ScheduledSessionCreateIn */
+        ScheduledSessionCreateIn: {
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /**
+             * Location
+             * @default
+             */
+            location: string;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /** Title */
+            title: string;
+        };
+        /** ScheduledSessionOut */
+        ScheduledSessionOut: {
+            /** Created At */
+            created_at: string;
+            /** Created By Username */
+            created_by_username?: string | null;
+            /** Description */
+            description: string;
+            /** End At */
+            end_at: string;
+            /** Id */
+            id: string;
+            /** Location */
+            location: string;
+            /** Start At */
+            start_at: string;
+            /** Status */
+            status: string;
+            /** Title */
+            title: string;
+            /** World Slug */
+            world_slug: string;
+        };
+        /** ScheduledSessionUpdateIn */
+        ScheduledSessionUpdateIn: {
+            /** Description */
+            description?: string | null;
+            /** End At */
+            end_at?: string | null;
+            /** Location */
+            location?: string | null;
+            /** Start At */
+            start_at?: string | null;
+            /** Status */
+            status?: string | null;
+            /** Title */
+            title?: string | null;
+        };
+        /** SpellSlotUpdateIn */
+        SpellSlotUpdateIn: {
+            /** Key */
+            key: string;
+            /** Value */
+            value: number;
+        };
+        /** StatusOut */
+        StatusOut: {
             /** Status */
             status: string;
         };
@@ -80,6 +932,317 @@ export interface components {
             /** Username */
             username: string;
         };
+        /** WorldChatSendIn */
+        WorldChatSendIn: {
+            /** Actor Id */
+            actor_id?: string | null;
+            /**
+             * Content
+             * @default
+             */
+            content: string;
+            /**
+             * Flavor
+             * @default
+             */
+            flavor: string;
+            /**
+             * Formula
+             * @default
+             */
+            formula: string;
+            /**
+             * Whisper Mode
+             * @default public
+             */
+            whisper_mode: string;
+            /** Whisper User Ids */
+            whisper_user_ids?: string[];
+        };
+        /** WorldChatSendOut */
+        WorldChatSendOut: {
+            /** Formula */
+            formula?: string | null;
+            /**
+             * Foundry Message Id
+             * @default
+             */
+            foundry_message_id: string;
+            /**
+             * Is Blind
+             * @default false
+             */
+            is_blind: boolean;
+            /** Ok */
+            ok: boolean;
+            /** Total */
+            total?: number | null;
+        };
+        /** WorldCreateIn */
+        WorldCreateIn: {
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Foundry Base Url
+             * @default
+             */
+            foundry_base_url: string;
+            /** Slug */
+            slug?: string | null;
+            /** Title */
+            title: string;
+        };
+        /** WorldCreatedOut */
+        WorldCreatedOut: {
+            /** Actor Count */
+            actor_count: number;
+            /** Bridge Token */
+            bridge_token: string;
+            /**
+             * Bridge Token Prefix
+             * @default
+             */
+            bridge_token_prefix: string;
+            /** Core Version */
+            core_version: string;
+            /** Created At */
+            created_at: string;
+            /** Description */
+            description: string;
+            /**
+             * Foundry Base Url
+             * @default
+             */
+            foundry_base_url: string;
+            /** Foundry World Id */
+            foundry_world_id: string;
+            /** Id */
+            id: string;
+            /** Is Online */
+            is_online: boolean;
+            /** Last Synced At */
+            last_synced_at?: string | null;
+            /** Member Count */
+            member_count: number;
+            /** My Assigned Actor Ids */
+            my_assigned_actor_ids?: string[];
+            /** My Foundry User Id */
+            my_foundry_user_id: string;
+            /** My Role */
+            my_role: string;
+            /** Slug */
+            slug: string;
+            /** System Id */
+            system_id: string;
+            /** System Version */
+            system_version: string;
+            /** Title */
+            title: string;
+        };
+        /** WorldDetailOut */
+        WorldDetailOut: {
+            /** Actor Count */
+            actor_count: number;
+            /**
+             * Bridge Token Prefix
+             * @default
+             */
+            bridge_token_prefix: string;
+            /** Core Version */
+            core_version: string;
+            /** Created At */
+            created_at: string;
+            /** Description */
+            description: string;
+            /**
+             * Foundry Base Url
+             * @default
+             */
+            foundry_base_url: string;
+            /** Foundry World Id */
+            foundry_world_id: string;
+            /** Id */
+            id: string;
+            /** Is Online */
+            is_online: boolean;
+            /** Last Synced At */
+            last_synced_at?: string | null;
+            /** Member Count */
+            member_count: number;
+            /** My Assigned Actor Ids */
+            my_assigned_actor_ids?: string[];
+            /** My Foundry User Id */
+            my_foundry_user_id: string;
+            /** My Role */
+            my_role: string;
+            /** Slug */
+            slug: string;
+            /** System Id */
+            system_id: string;
+            /** System Version */
+            system_version: string;
+            /** Title */
+            title: string;
+        };
+        /** WorldInviteCreateIn */
+        WorldInviteCreateIn: {
+            /**
+             * Default Role
+             * @default player
+             */
+            default_role: string;
+            /**
+             * Expires In Hours
+             * @default 168
+             */
+            expires_in_hours: number | null;
+            /**
+             * Label
+             * @default
+             */
+            label: string;
+            /** Max Uses */
+            max_uses?: number | null;
+            /**
+             * Prebound Foundry User Id
+             * @default
+             */
+            prebound_foundry_user_id: string;
+        };
+        /** WorldInviteOut */
+        WorldInviteOut: {
+            /** Created At */
+            created_at: string;
+            /** Default Role */
+            default_role: string;
+            /** Expires At */
+            expires_at?: string | null;
+            /** Id */
+            id: string;
+            /** Is Usable */
+            is_usable: boolean;
+            /** Label */
+            label: string;
+            /** Max Uses */
+            max_uses?: number | null;
+            /** Prebound Foundry User Id */
+            prebound_foundry_user_id: string;
+            /** Revoked At */
+            revoked_at?: string | null;
+            /** Token */
+            token: string;
+            /** Use Count */
+            use_count: number;
+        };
+        /** WorldInvitePreviewOut */
+        WorldInvitePreviewOut: {
+            /** Default Role */
+            default_role: string;
+            /** Is Usable */
+            is_usable: boolean;
+            /** Label */
+            label: string;
+            /** World Slug */
+            world_slug: string;
+            /** World Title */
+            world_title: string;
+        };
+        /** WorldMemberOut */
+        WorldMemberOut: {
+            /** Assigned Actor Ids */
+            assigned_actor_ids?: string[];
+            /** Color */
+            color: string;
+            /** Created At */
+            created_at: string;
+            /** Email */
+            email: string;
+            /** Foundry User Id */
+            foundry_user_id: string;
+            /** Foundry User Name */
+            foundry_user_name?: string | null;
+            /** Id */
+            id: string;
+            /** Role */
+            role: string;
+            /** User Id */
+            user_id: string;
+            /** Username */
+            username: string;
+        };
+        /** WorldMemberUpdateIn */
+        WorldMemberUpdateIn: {
+            /** Assigned Actor Ids */
+            assigned_actor_ids?: string[] | null;
+            /** Color */
+            color?: string | null;
+            /** Foundry User Id */
+            foundry_user_id?: string | null;
+            /** Role */
+            role?: string | null;
+        };
+        /** WorldScheduleMonthOut */
+        WorldScheduleMonthOut: {
+            /** Days */
+            days?: components["schemas"]["ScheduleDayOut"][];
+            /** Is Dm */
+            is_dm: boolean;
+            /** Month */
+            month: number;
+            /** Sessions */
+            sessions?: components["schemas"]["ScheduledSessionOut"][];
+            /** Total Players */
+            total_players: number;
+            /** World Slug */
+            world_slug: string;
+            /** Year */
+            year: number;
+        };
+        /** WorldSummaryOut */
+        WorldSummaryOut: {
+            /** Actor Count */
+            actor_count: number;
+            /** Core Version */
+            core_version: string;
+            /** Created At */
+            created_at: string;
+            /** Description */
+            description: string;
+            /** Foundry World Id */
+            foundry_world_id: string;
+            /** Id */
+            id: string;
+            /** Is Online */
+            is_online: boolean;
+            /** Last Synced At */
+            last_synced_at?: string | null;
+            /** Member Count */
+            member_count: number;
+            /** My Foundry User Id */
+            my_foundry_user_id: string;
+            /** My Role */
+            my_role: string;
+            /** Slug */
+            slug: string;
+            /** System Id */
+            system_id: string;
+            /** System Version */
+            system_version: string;
+            /** Title */
+            title: string;
+        };
+        /** WorldUpdateIn */
+        WorldUpdateIn: {
+            /** Description */
+            description?: string | null;
+            /** Foundry Base Url */
+            foundry_base_url?: string | null;
+            /** Title */
+            title?: string | null;
+        };
     };
     responses: never;
     parameters: never;
@@ -89,6 +1252,26 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    export_calendar_feed_ics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     get_health: {
         parameters: {
             query?: never;
@@ -134,6 +1317,738 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserMeOut"];
+                };
+            };
+        };
+    };
+    preview_world_invite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldInvitePreviewOut"];
+                };
+            };
+        };
+    };
+    redeem_world_invite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldSummaryOut"];
+                };
+            };
+        };
+    };
+    list_my_worlds: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldSummaryOut"][];
+                };
+            };
+        };
+    };
+    create_world: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorldCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldCreatedOut"];
+                };
+            };
+        };
+    };
+    get_world_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldDetailOut"];
+                };
+            };
+        };
+    };
+    update_world: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorldUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldDetailOut"];
+                };
+            };
+        };
+    };
+    list_world_actors: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoundryActorSummaryOut"][];
+                };
+            };
+        };
+    };
+    get_world_actor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+                foundry_actor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoundryActorDetailOut"];
+                };
+            };
+        };
+    };
+    execute_world_actor_action: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+                foundry_actor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActorActionIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActorActionOut"];
+                };
+            };
+        };
+    };
+    proxy_foundry_asset: {
+        parameters: {
+            query: {
+                path: string;
+            };
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    rotate_world_bridge_token: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BridgeTokenRotatedOut"];
+                };
+            };
+        };
+    };
+    export_world_calendar_ics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    list_world_chat: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoundryChatMessageOut"][];
+                };
+            };
+        };
+    };
+    send_world_chat: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorldChatSendIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldChatSendOut"];
+                };
+            };
+        };
+    };
+    list_foundry_users: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoundryUserSnapshotOut"][];
+                };
+            };
+        };
+    };
+    list_world_invites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldInviteOut"][];
+                };
+            };
+        };
+    };
+    create_world_invite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorldInviteCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldInviteOut"];
+                };
+            };
+        };
+    };
+    revoke_world_invite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+                invite_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusOut"];
+                };
+            };
+        };
+    };
+    list_world_macros: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoundryMacroOut"][];
+                };
+            };
+        };
+    };
+    execute_world_macro: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+                foundry_macro_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MacroExecuteIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MacroExecuteOut"];
+                };
+            };
+        };
+    };
+    list_world_members: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldMemberOut"][];
+                };
+            };
+        };
+    };
+    remove_world_member: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+                member_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusOut"];
+                };
+            };
+        };
+    };
+    update_world_member: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+                member_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorldMemberUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldMemberOut"];
+                };
+            };
+        };
+    };
+    get_world_schedule: {
+        parameters: {
+            query?: {
+                year?: number | null;
+                month?: number | null;
+            };
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldScheduleMonthOut"];
+                };
+            };
+        };
+    };
+    set_world_availability: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AvailabilitySetIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilitySetOut"];
+                };
+            };
+        };
+    };
+    get_world_calendar_feed_token: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarFeedTokenOut"];
+                };
+            };
+        };
+    };
+    create_world_session: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScheduledSessionCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScheduledSessionOut"];
+                };
+            };
+        };
+    };
+    delete_world_session: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusOut"];
+                };
+            };
+        };
+    };
+    update_world_session: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScheduledSessionUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScheduledSessionOut"];
+                };
+            };
+        };
+    };
+    export_single_session_ics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    bridge_http_full_sync: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                world_slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BridgeFullSyncIn"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BridgeFullSyncOut"];
                 };
             };
         };

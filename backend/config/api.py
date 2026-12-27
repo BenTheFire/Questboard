@@ -9,6 +9,8 @@ from ninja import NinjaAPI, Schema, Status
 
 from apps.accounts.api import router as accounts_router
 from apps.core.policies import DomainError
+from apps.scheduler.api import router as scheduler_router
+from apps.worlds.api import router as worlds_router
 
 api = NinjaAPI(
     title="Bloodstone Questboard API",
@@ -73,3 +75,5 @@ def health_check(request: HttpRequest) -> Status[HealthOut]:
 
 
 api.add_router("", accounts_router)
+api.add_router("", worlds_router)
+api.add_router("", scheduler_router)

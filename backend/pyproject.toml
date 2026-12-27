@@ -73,7 +73,16 @@ exclude = ["migrations/"]
 django_settings_module = "config.settings.dev"
 
 [[tool.mypy.overrides]]
-module = ["environ", "environ.*", "channels", "channels.*", "allauth", "allauth.*"]
+module = [
+    "environ",
+    "environ.*",
+    "channels",
+    "channels.*",
+    "allauth",
+    "allauth.*",
+    "simple_history",
+    "simple_history.*",
+]
 ignore_missing_imports = true
 follow_untyped_imports = true
 

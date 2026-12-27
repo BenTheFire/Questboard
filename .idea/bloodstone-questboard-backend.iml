@@ -3,8 +3,11 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$/backend">
       <sourceFolder url="file://$MODULE_DIR$/backend" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/backend/src" />
+      <sourceFolder url="file://$MODULE_DIR$/backend/src" isTestSource="false" />
     </content>
     <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+  <component name="TemplatesService">
+    <option name="TEMPLATE_CONFIGURATION" value="Django" />
   </component>
 </module>

@@ -40,3 +40,7 @@ frontend/test-results/
 Thumbs.db
 *.swp
 *.swo
+
+# Archived legacy code
+.Archive/
+.archive/

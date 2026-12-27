@@ -1,6 +1,812 @@
 {
   "components": {
     "schemas": {
+      "ActorActionIn": {
+        "description": "Two-way live command targeting a Foundry Actor (routed over the Bridge WebSocket).",
+        "properties": {
+          "action_type": {
+            "title": "Action Type",
+            "type": "string"
+          },
+          "advantage": {
+            "default": false,
+            "title": "Advantage",
+            "type": "boolean"
+          },
+          "attuned": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attuned"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "death_failure": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Death Failure"
+          },
+          "death_success": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Death Success"
+          },
+          "disadvantage": {
+            "default": false,
+            "title": "Disadvantage",
+            "type": "boolean"
+          },
+          "equipped": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Equipped"
+          },
+          "exhaustion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exhaustion"
+          },
+          "hp_temp": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hp Temp"
+          },
+          "hp_value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hp Value"
+          },
+          "inspiration": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inspiration"
+          },
+          "item_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Id"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key"
+          },
+          "prepared": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prepared"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "rest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rest"
+          },
+          "roll_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roll Type"
+          },
+          "spell_slot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SpellSlotUpdateIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "toggle_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Toggle Status"
+          },
+          "uses_spent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uses Spent"
+          },
+          "uses_value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uses Value"
+          }
+        },
+        "required": [
+          "action_type"
+        ],
+        "title": "ActorActionIn",
+        "type": "object"
+      },
+      "ActorActionOut": {
+        "properties": {
+          "command_type": {
+            "title": "Command Type",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok",
+          "command_type"
+        ],
+        "title": "ActorActionOut",
+        "type": "object"
+      },
+      "AvailabilitySetIn": {
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "available"
+        ],
+        "title": "AvailabilitySetIn",
+        "type": "object"
+      },
+      "AvailabilitySetOut": {
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "available"
+        ],
+        "title": "AvailabilitySetOut",
+        "type": "object"
+      },
+      "AvailableMemberOut": {
+        "properties": {
+          "color": {
+            "title": "Color",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "username",
+          "color"
+        ],
+        "title": "AvailableMemberOut",
+        "type": "object"
+      },
+      "BridgeFullSyncIn": {
+        "properties": {
+          "actors": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Actors",
+            "type": "array"
+          },
+          "chat_messages": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Chat Messages",
+            "type": "array"
+          },
+          "macros": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Macros",
+            "type": "array"
+          },
+          "users": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Users",
+            "type": "array"
+          },
+          "world": {
+            "additionalProperties": true,
+            "title": "World",
+            "type": "object"
+          }
+        },
+        "title": "BridgeFullSyncIn",
+        "type": "object"
+      },
+      "BridgeFullSyncOut": {
+        "properties": {
+          "actors": {
+            "title": "Actors",
+            "type": "integer"
+          },
+          "chat_messages": {
+            "title": "Chat Messages",
+            "type": "integer"
+          },
+          "macros": {
+            "title": "Macros",
+            "type": "integer"
+          },
+          "users": {
+            "title": "Users",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "users",
+          "actors",
+          "macros",
+          "chat_messages"
+        ],
+        "title": "BridgeFullSyncOut",
+        "type": "object"
+      },
+      "BridgeTokenRotatedOut": {
+        "properties": {
+          "bridge_token": {
+            "title": "Bridge Token",
+            "type": "string"
+          },
+          "bridge_token_prefix": {
+            "title": "Bridge Token Prefix",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bridge_token",
+          "bridge_token_prefix"
+        ],
+        "title": "BridgeTokenRotatedOut",
+        "type": "object"
+      },
+      "CalendarFeedTokenOut": {
+        "properties": {
+          "feed_path": {
+            "title": "Feed Path",
+            "type": "string"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "feed_path"
+        ],
+        "title": "CalendarFeedTokenOut",
+        "type": "object"
+      },
+      "FoundryActorDetailOut": {
+        "properties": {
+          "ac": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ac"
+          },
+          "actor_type": {
+            "title": "Actor Type",
+            "type": "string"
+          },
+          "can_edit": {
+            "title": "Can Edit",
+            "type": "boolean"
+          },
+          "class_summary": {
+            "title": "Class Summary",
+            "type": "string"
+          },
+          "foundry_actor_id": {
+            "title": "Foundry Actor Id",
+            "type": "string"
+          },
+          "foundry_uuid": {
+            "title": "Foundry Uuid",
+            "type": "string"
+          },
+          "hp_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hp Max"
+          },
+          "hp_temp": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hp Temp"
+          },
+          "hp_value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hp Value"
+          },
+          "img_path": {
+            "title": "Img Path",
+            "type": "string"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "normalized_data": {
+            "additionalProperties": true,
+            "title": "Normalized Data",
+            "type": "object"
+          },
+          "ownership": {
+            "additionalProperties": true,
+            "title": "Ownership",
+            "type": "object"
+          },
+          "raw_summary": {
+            "additionalProperties": true,
+            "title": "Raw Summary",
+            "type": "object"
+          },
+          "synced_at": {
+            "title": "Synced At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "foundry_actor_id",
+          "foundry_uuid",
+          "name",
+          "actor_type",
+          "img_path",
+          "class_summary",
+          "can_edit",
+          "synced_at"
+        ],
+        "title": "FoundryActorDetailOut",
+        "type": "object"
+      },
+      "FoundryActorSummaryOut": {
+        "properties": {
+          "ac": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ac"
+          },
+          "actor_type": {
+            "title": "Actor Type",
+            "type": "string"
+          },
+          "can_edit": {
+            "title": "Can Edit",
+            "type": "boolean"
+          },
+          "class_summary": {
+            "title": "Class Summary",
+            "type": "string"
+          },
+          "foundry_actor_id": {
+            "title": "Foundry Actor Id",
+            "type": "string"
+          },
+          "foundry_uuid": {
+            "title": "Foundry Uuid",
+            "type": "string"
+          },
+          "hp_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hp Max"
+          },
+          "hp_temp": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hp Temp"
+          },
+          "hp_value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hp Value"
+          },
+          "img_path": {
+            "title": "Img Path",
+            "type": "string"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "synced_at": {
+            "title": "Synced At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "foundry_actor_id",
+          "foundry_uuid",
+          "name",
+          "actor_type",
+          "img_path",
+          "class_summary",
+          "can_edit",
+          "synced_at"
+        ],
+        "title": "FoundryActorSummaryOut",
+        "type": "object"
+      },
+      "FoundryChatMessageOut": {
+        "properties": {
+          "author_foundry_user_id": {
+            "title": "Author Foundry User Id",
+            "type": "string"
+          },
+          "content_html": {
+            "title": "Content Html",
+            "type": "string"
+          },
+          "flavor": {
+            "title": "Flavor",
+            "type": "string"
+          },
+          "foundry_message_id": {
+            "title": "Foundry Message Id",
+            "type": "string"
+          },
+          "is_blind": {
+            "title": "Is Blind",
+            "type": "boolean"
+          },
+          "rolls_summary": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Rolls Summary",
+            "type": "array"
+          },
+          "speaker_actor_id": {
+            "title": "Speaker Actor Id",
+            "type": "string"
+          },
+          "speaker_alias": {
+            "title": "Speaker Alias",
+            "type": "string"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "whisper_user_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Whisper User Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "foundry_message_id",
+          "author_foundry_user_id",
+          "speaker_actor_id",
+          "speaker_alias",
+          "flavor",
+          "content_html",
+          "is_blind",
+          "timestamp"
+        ],
+        "title": "FoundryChatMessageOut",
+        "type": "object"
+      },
+      "FoundryMacroOut": {
+        "properties": {
+          "foundry_macro_id": {
+            "title": "Foundry Macro Id",
+            "type": "string"
+          },
+          "img_path": {
+            "title": "Img Path",
+            "type": "string"
+          },
+          "macro_type": {
+            "title": "Macro Type",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "synced_at": {
+            "title": "Synced At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "foundry_macro_id",
+          "name",
+          "macro_type",
+          "img_path",
+          "synced_at"
+        ],
+        "title": "FoundryMacroOut",
+        "type": "object"
+      },
+      "FoundryUserSnapshotOut": {
+        "properties": {
+          "color": {
+            "title": "Color",
+            "type": "string"
+          },
+          "default_actor_id": {
+            "title": "Default Actor Id",
+            "type": "string"
+          },
+          "foundry_role": {
+            "title": "Foundry Role",
+            "type": "integer"
+          },
+          "foundry_user_id": {
+            "title": "Foundry User Id",
+            "type": "string"
+          },
+          "is_active": {
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "foundry_user_id",
+          "name",
+          "foundry_role",
+          "color",
+          "default_actor_id",
+          "is_active"
+        ],
+        "title": "FoundryUserSnapshotOut",
+        "type": "object"
+      },
       "HealthOut": {
         "properties": {
           "cache": {
@@ -22,6 +828,308 @@
           "cache"
         ],
         "title": "HealthOut",
+        "type": "object"
+      },
+      "MacroExecuteIn": {
+        "properties": {
+          "actor_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Id"
+          }
+        },
+        "title": "MacroExecuteIn",
+        "type": "object"
+      },
+      "MacroExecuteOut": {
+        "properties": {
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "executed_macro_id": {
+            "title": "Executed Macro Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok",
+          "executed_macro_id",
+          "name"
+        ],
+        "title": "MacroExecuteOut",
+        "type": "object"
+      },
+      "ScheduleDayOut": {
+        "properties": {
+          "all_players_free": {
+            "default": false,
+            "title": "All Players Free",
+            "type": "boolean"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string"
+          },
+          "dm_available": {
+            "items": {
+              "$ref": "#/components/schemas/AvailableMemberOut"
+            },
+            "title": "Dm Available",
+            "type": "array"
+          },
+          "free_player_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Free Player Count"
+          },
+          "my_available": {
+            "title": "My Available",
+            "type": "boolean"
+          },
+          "my_note": {
+            "default": "",
+            "title": "My Note",
+            "type": "string"
+          },
+          "player_free_bars": {
+            "items": {
+              "$ref": "#/components/schemas/AvailableMemberOut"
+            },
+            "title": "Player Free Bars",
+            "type": "array"
+          }
+        },
+        "required": [
+          "date",
+          "my_available"
+        ],
+        "title": "ScheduleDayOut",
+        "type": "object"
+      },
+      "ScheduledSessionCreateIn": {
+        "properties": {
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "end_at": {
+            "format": "date-time",
+            "title": "End At",
+            "type": "string"
+          },
+          "location": {
+            "default": "",
+            "title": "Location",
+            "type": "string"
+          },
+          "start_at": {
+            "format": "date-time",
+            "title": "Start At",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "start_at",
+          "end_at"
+        ],
+        "title": "ScheduledSessionCreateIn",
+        "type": "object"
+      },
+      "ScheduledSessionOut": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by_username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By Username"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "end_at": {
+            "title": "End At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string"
+          },
+          "start_at": {
+            "title": "Start At",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "world_slug": {
+            "title": "World Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "world_slug",
+          "title",
+          "description",
+          "start_at",
+          "end_at",
+          "location",
+          "status",
+          "created_at"
+        ],
+        "title": "ScheduledSessionOut",
+        "type": "object"
+      },
+      "ScheduledSessionUpdateIn": {
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "end_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End At"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "start_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start At"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "title": "ScheduledSessionUpdateIn",
+        "type": "object"
+      },
+      "SpellSlotUpdateIn": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "title": "SpellSlotUpdateIn",
+        "type": "object"
+      },
+      "StatusOut": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "StatusOut",
         "type": "object"
       },
       "UserMeOut": {
@@ -71,9 +1179,806 @@
         ],
         "title": "UserMeOut",
         "type": "object"
+      },
+      "WorldChatSendIn": {
+        "properties": {
+          "actor_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Id"
+          },
+          "content": {
+            "default": "",
+            "title": "Content",
+            "type": "string"
+          },
+          "flavor": {
+            "default": "",
+            "title": "Flavor",
+            "type": "string"
+          },
+          "formula": {
+            "default": "",
+            "title": "Formula",
+            "type": "string"
+          },
+          "whisper_mode": {
+            "default": "public",
+            "title": "Whisper Mode",
+            "type": "string"
+          },
+          "whisper_user_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Whisper User Ids",
+            "type": "array"
+          }
+        },
+        "title": "WorldChatSendIn",
+        "type": "object"
+      },
+      "WorldChatSendOut": {
+        "properties": {
+          "formula": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Formula"
+          },
+          "foundry_message_id": {
+            "default": "",
+            "title": "Foundry Message Id",
+            "type": "string"
+          },
+          "is_blind": {
+            "default": false,
+            "title": "Is Blind",
+            "type": "boolean"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "WorldChatSendOut",
+        "type": "object"
+      },
+      "WorldCreateIn": {
+        "properties": {
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "foundry_base_url": {
+            "default": "",
+            "title": "Foundry Base Url",
+            "type": "string"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slug"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "WorldCreateIn",
+        "type": "object"
+      },
+      "WorldCreatedOut": {
+        "properties": {
+          "actor_count": {
+            "title": "Actor Count",
+            "type": "integer"
+          },
+          "bridge_token": {
+            "title": "Bridge Token",
+            "type": "string"
+          },
+          "bridge_token_prefix": {
+            "default": "",
+            "title": "Bridge Token Prefix",
+            "type": "string"
+          },
+          "core_version": {
+            "title": "Core Version",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "foundry_base_url": {
+            "default": "",
+            "title": "Foundry Base Url",
+            "type": "string"
+          },
+          "foundry_world_id": {
+            "title": "Foundry World Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_online": {
+            "title": "Is Online",
+            "type": "boolean"
+          },
+          "last_synced_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Synced At"
+          },
+          "member_count": {
+            "title": "Member Count",
+            "type": "integer"
+          },
+          "my_assigned_actor_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "My Assigned Actor Ids",
+            "type": "array"
+          },
+          "my_foundry_user_id": {
+            "title": "My Foundry User Id",
+            "type": "string"
+          },
+          "my_role": {
+            "title": "My Role",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "system_id": {
+            "title": "System Id",
+            "type": "string"
+          },
+          "system_version": {
+            "title": "System Version",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "description",
+          "foundry_world_id",
+          "system_id",
+          "system_version",
+          "core_version",
+          "is_online",
+          "my_role",
+          "my_foundry_user_id",
+          "member_count",
+          "actor_count",
+          "created_at",
+          "bridge_token"
+        ],
+        "title": "WorldCreatedOut",
+        "type": "object"
+      },
+      "WorldDetailOut": {
+        "properties": {
+          "actor_count": {
+            "title": "Actor Count",
+            "type": "integer"
+          },
+          "bridge_token_prefix": {
+            "default": "",
+            "title": "Bridge Token Prefix",
+            "type": "string"
+          },
+          "core_version": {
+            "title": "Core Version",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "foundry_base_url": {
+            "default": "",
+            "title": "Foundry Base Url",
+            "type": "string"
+          },
+          "foundry_world_id": {
+            "title": "Foundry World Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_online": {
+            "title": "Is Online",
+            "type": "boolean"
+          },
+          "last_synced_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Synced At"
+          },
+          "member_count": {
+            "title": "Member Count",
+            "type": "integer"
+          },
+          "my_assigned_actor_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "My Assigned Actor Ids",
+            "type": "array"
+          },
+          "my_foundry_user_id": {
+            "title": "My Foundry User Id",
+            "type": "string"
+          },
+          "my_role": {
+            "title": "My Role",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "system_id": {
+            "title": "System Id",
+            "type": "string"
+          },
+          "system_version": {
+            "title": "System Version",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "description",
+          "foundry_world_id",
+          "system_id",
+          "system_version",
+          "core_version",
+          "is_online",
+          "my_role",
+          "my_foundry_user_id",
+          "member_count",
+          "actor_count",
+          "created_at"
+        ],
+        "title": "WorldDetailOut",
+        "type": "object"
+      },
+      "WorldInviteCreateIn": {
+        "properties": {
+          "default_role": {
+            "default": "player",
+            "title": "Default Role",
+            "type": "string"
+          },
+          "expires_in_hours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 168,
+            "title": "Expires In Hours"
+          },
+          "label": {
+            "default": "",
+            "title": "Label",
+            "type": "string"
+          },
+          "max_uses": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Uses"
+          },
+          "prebound_foundry_user_id": {
+            "default": "",
+            "title": "Prebound Foundry User Id",
+            "type": "string"
+          }
+        },
+        "title": "WorldInviteCreateIn",
+        "type": "object"
+      },
+      "WorldInviteOut": {
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "default_role": {
+            "title": "Default Role",
+            "type": "string"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_usable": {
+            "title": "Is Usable",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "max_uses": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Uses"
+          },
+          "prebound_foundry_user_id": {
+            "title": "Prebound Foundry User Id",
+            "type": "string"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          },
+          "use_count": {
+            "title": "Use Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "token",
+          "label",
+          "default_role",
+          "prebound_foundry_user_id",
+          "use_count",
+          "is_usable",
+          "created_at"
+        ],
+        "title": "WorldInviteOut",
+        "type": "object"
+      },
+      "WorldInvitePreviewOut": {
+        "properties": {
+          "default_role": {
+            "title": "Default Role",
+            "type": "string"
+          },
+          "is_usable": {
+            "title": "Is Usable",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "world_slug": {
+            "title": "World Slug",
+            "type": "string"
+          },
+          "world_title": {
+            "title": "World Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_slug",
+          "world_title",
+          "default_role",
+          "is_usable",
+          "label"
+        ],
+        "title": "WorldInvitePreviewOut",
+        "type": "object"
+      },
+      "WorldMemberOut": {
+        "properties": {
+          "assigned_actor_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Assigned Actor Ids",
+            "type": "array"
+          },
+          "color": {
+            "title": "Color",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "foundry_user_id": {
+            "title": "Foundry User Id",
+            "type": "string"
+          },
+          "foundry_user_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foundry User Name"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "username",
+          "email",
+          "role",
+          "foundry_user_id",
+          "color",
+          "created_at"
+        ],
+        "title": "WorldMemberOut",
+        "type": "object"
+      },
+      "WorldMemberUpdateIn": {
+        "properties": {
+          "assigned_actor_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Actor Ids"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "foundry_user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foundry User Id"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          }
+        },
+        "title": "WorldMemberUpdateIn",
+        "type": "object"
+      },
+      "WorldScheduleMonthOut": {
+        "properties": {
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleDayOut"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "is_dm": {
+            "title": "Is Dm",
+            "type": "boolean"
+          },
+          "month": {
+            "title": "Month",
+            "type": "integer"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduledSessionOut"
+            },
+            "title": "Sessions",
+            "type": "array"
+          },
+          "total_players": {
+            "title": "Total Players",
+            "type": "integer"
+          },
+          "world_slug": {
+            "title": "World Slug",
+            "type": "string"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "world_slug",
+          "year",
+          "month",
+          "is_dm",
+          "total_players"
+        ],
+        "title": "WorldScheduleMonthOut",
+        "type": "object"
+      },
+      "WorldSummaryOut": {
+        "properties": {
+          "actor_count": {
+            "title": "Actor Count",
+            "type": "integer"
+          },
+          "core_version": {
+            "title": "Core Version",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "foundry_world_id": {
+            "title": "Foundry World Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_online": {
+            "title": "Is Online",
+            "type": "boolean"
+          },
+          "last_synced_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Synced At"
+          },
+          "member_count": {
+            "title": "Member Count",
+            "type": "integer"
+          },
+          "my_foundry_user_id": {
+            "title": "My Foundry User Id",
+            "type": "string"
+          },
+          "my_role": {
+            "title": "My Role",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "system_id": {
+            "title": "System Id",
+            "type": "string"
+          },
+          "system_version": {
+            "title": "System Version",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "description",
+          "foundry_world_id",
+          "system_id",
+          "system_version",
+          "core_version",
+          "is_online",
+          "my_role",
+          "my_foundry_user_id",
+          "member_count",
+          "actor_count",
+          "created_at"
+        ],
+        "title": "WorldSummaryOut",
+        "type": "object"
+      },
+      "WorldUpdateIn": {
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "foundry_base_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foundry Base Url"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "title": "WorldUpdateIn",
+        "type": "object"
       }
     },
     "securitySchemes": {
+      "AsyncDjangoAuth": {
+        "in": "cookie",
+        "name": "sessionid",
+        "type": "apiKey"
+      },
       "SessionAuth": {
         "in": "cookie",
         "name": "sessionid",
@@ -88,6 +1993,31 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/calendar/feed/{token}.ics": {
+      "get": {
+        "operationId": "export_calendar_feed_ics",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Export Calendar Feed Ics",
+        "tags": [
+          "scheduler"
+        ]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "description": "Liveness & readiness check verifying PostgreSQL and Valkey/cache connectivity.",
@@ -146,6 +2076,1368 @@
         "summary": "Get Me",
         "tags": [
           "accounts"
+        ]
+      }
+    },
+    "/api/v1/world-invites/{token}": {
+      "get": {
+        "operationId": "preview_world_invite",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldInvitePreviewOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Preview World Invite",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/world-invites/{token}/redeem": {
+      "post": {
+        "operationId": "redeem_world_invite",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldSummaryOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Redeem World Invite",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds": {
+      "get": {
+        "operationId": "list_my_worlds",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WorldSummaryOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "List My Worlds",
+        "tags": [
+          "worlds"
+        ]
+      },
+      "post": {
+        "operationId": "create_world",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldCreateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldCreatedOut"
+                }
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Create World",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}": {
+      "get": {
+        "operationId": "get_world_detail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldDetailOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Get World Detail",
+        "tags": [
+          "worlds"
+        ]
+      },
+      "patch": {
+        "operationId": "update_world",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldUpdateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldDetailOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Update World",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/actors": {
+      "get": {
+        "operationId": "list_world_actors",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FoundryActorSummaryOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "List World Actors",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/actors/{foundry_actor_id}": {
+      "get": {
+        "operationId": "get_world_actor",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "foundry_actor_id",
+            "required": true,
+            "schema": {
+              "title": "Foundry Actor Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FoundryActorDetailOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Get World Actor",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/actors/{foundry_actor_id}/actions": {
+      "post": {
+        "operationId": "execute_world_actor_action",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "foundry_actor_id",
+            "required": true,
+            "schema": {
+              "title": "Foundry Actor Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActorActionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActorActionOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "AsyncDjangoAuth": []
+          }
+        ],
+        "summary": "Execute World Actor Action",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/assets": {
+      "get": {
+        "description": "Proxy and cache a Foundry portrait or item icon safely for World members.",
+        "operationId": "proxy_foundry_asset",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Proxy Foundry Asset",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/bridge-token/rotate": {
+      "post": {
+        "operationId": "rotate_world_bridge_token",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BridgeTokenRotatedOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Rotate World Bridge Token",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/calendar.ics": {
+      "get": {
+        "operationId": "export_world_calendar_ics",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Export World Calendar Ics",
+        "tags": [
+          "scheduler"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/chat": {
+      "get": {
+        "operationId": "list_world_chat",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 80,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FoundryChatMessageOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "List World Chat",
+        "tags": [
+          "worlds"
+        ]
+      },
+      "post": {
+        "operationId": "send_world_chat",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldChatSendIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldChatSendOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "AsyncDjangoAuth": []
+          }
+        ],
+        "summary": "Send World Chat",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/foundry-users": {
+      "get": {
+        "operationId": "list_foundry_users",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FoundryUserSnapshotOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "List Foundry Users",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/invites": {
+      "get": {
+        "operationId": "list_world_invites",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WorldInviteOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "List World Invites",
+        "tags": [
+          "worlds"
+        ]
+      },
+      "post": {
+        "operationId": "create_world_invite",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldInviteCreateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldInviteOut"
+                }
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Create World Invite",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/invites/{invite_id}": {
+      "delete": {
+        "operationId": "revoke_world_invite",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invite_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invite Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Revoke World Invite",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/macros": {
+      "get": {
+        "operationId": "list_world_macros",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FoundryMacroOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "List World Macros",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/macros/{foundry_macro_id}/execute": {
+      "post": {
+        "operationId": "execute_world_macro",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "foundry_macro_id",
+            "required": true,
+            "schema": {
+              "title": "Foundry Macro Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MacroExecuteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MacroExecuteOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "AsyncDjangoAuth": []
+          }
+        ],
+        "summary": "Execute World Macro",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/members": {
+      "get": {
+        "operationId": "list_world_members",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WorldMemberOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "List World Members",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/members/{member_id}": {
+      "delete": {
+        "operationId": "remove_world_member",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "member_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Member Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Remove World Member",
+        "tags": [
+          "worlds"
+        ]
+      },
+      "patch": {
+        "operationId": "update_world_member",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "member_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Member Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldMemberUpdateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldMemberOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Update World Member",
+        "tags": [
+          "worlds"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/schedule": {
+      "get": {
+        "operationId": "get_world_schedule",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "year",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Year"
+            }
+          },
+          {
+            "in": "query",
+            "name": "month",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Month"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldScheduleMonthOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Get World Schedule",
+        "tags": [
+          "scheduler"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/schedule/availability": {
+      "put": {
+        "operationId": "set_world_availability",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AvailabilitySetIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvailabilitySetOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Set World Availability",
+        "tags": [
+          "scheduler"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/schedule/feed-token": {
+      "get": {
+        "operationId": "get_world_calendar_feed_token",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarFeedTokenOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Get World Calendar Feed Token",
+        "tags": [
+          "scheduler"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/schedule/sessions": {
+      "post": {
+        "operationId": "create_world_session",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScheduledSessionCreateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduledSessionOut"
+                }
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Create World Session",
+        "tags": [
+          "scheduler"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/schedule/sessions/{session_id}": {
+      "delete": {
+        "operationId": "delete_world_session",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Delete World Session",
+        "tags": [
+          "scheduler"
+        ]
+      },
+      "patch": {
+        "operationId": "update_world_session",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScheduledSessionUpdateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduledSessionOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Update World Session",
+        "tags": [
+          "scheduler"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/sessions/{session_id}.ics": {
+      "get": {
+        "operationId": "export_single_session_ics",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ],
+        "summary": "Export Single Session Ics",
+        "tags": [
+          "scheduler"
+        ]
+      }
+    },
+    "/api/v1/worlds/{world_slug}/sync": {
+      "post": {
+        "description": "HTTP fallback for full snapshot push authenticated by `X-Bloodstone-Bridge-Token`.",
+        "operationId": "bridge_http_full_sync",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "world_slug",
+            "required": true,
+            "schema": {
+              "title": "World Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BridgeFullSyncIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BridgeFullSyncOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Bridge Http Full Sync",
+        "tags": [
+          "worlds"
         ]
       }
     }

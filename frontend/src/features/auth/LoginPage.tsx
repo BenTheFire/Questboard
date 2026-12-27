@@ -1,26 +1,35 @@
 import { Shield } from "lucide-react";
 import { type FormEvent, useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { AllauthApiError } from "@/api/allauth";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { useAllauthConfig, useCurrentUser, useLoginMutation } from "@/features/auth/useAuth";
+
+function getSafeNextPath(raw: string | null): string {
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) {
+    return "/";
+  }
+  return raw;
+}
 
 export function LoginPage() {
   const { data: user, isLoading } = useCurrentUser();
   const { data: allauthConfig } = useAllauthConfig();
   const loginMutation = useLoginMutation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const nextPath = getSafeNextPath(searchParams.get("next"));
 
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   if (!isLoading && user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={nextPath} replace />;
   }
 
-  const discordProvider = allauthConfig?.data.socialaccount?.providers.find(
+  const discordProvider = allauthConfig?.data?.socialaccount?.providers.find(
     (p) => p.id === "discord",
   );
 
@@ -29,7 +38,7 @@ export function LoginPage() {
     setErrorMessage(null);
     try {
       await loginMutation.mutateAsync({ identifier, password });
-      navigate("/", { replace: true });
+      navigate(nextPath, { replace: true });
     } catch (err) {
       if (err instanceof AllauthApiError) {
         setErrorMessage(err.message);
@@ -117,7 +126,10 @@ export function LoginPage() {
 
           <p className="mt-4 text-center text-sm text-stone-400">
             New to Bloodstone?{" "}
-            <Link to="/register" className="font-medium text-crimson-400 hover:text-crimson-300">
+            <Link
+              to={nextPath !== "/" ? `/register?next=${encodeURIComponent(nextPath)}` : "/register"}
+              className="font-medium text-crimson-400 hover:text-crimson-300"
+            >
               Create an account
             </Link>
           </p>
